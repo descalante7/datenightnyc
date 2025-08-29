@@ -1,0 +1,95 @@
+/* Main CSS - Shared styles across pages */
+body {
+  margin: 0;
+  padding: 0;
+  background: #FFF3E0;
+  font-family: 'VT323', monospace;
+}
+
+nav {
+  background-color: #FFA726;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.back-button {
+  color: white;
+  text-decoration: none;
+  font-size: 1em;
+  padding: 6px 12px;
+  background-color: #FB8C00;
+  border-radius: 4px;
+  margin-right: 20px;
+}
+
+.back-button:hover {
+  background-color: #EF6C00;
+}
+
+.brand {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: white;
+}
+
+.content {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.container {
+  background: white;
+  border: 1px solid #FFA726;
+  border-radius: 8px;
+  padding: 16px 8px;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.container h2 {
+  font-size: 1.5em;
+  margin: 0 0 10px;
+  color: #333;
+  text-align: center;
+}
+
+.container-content {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.object {
+  flex: 0 0 auto;
+  width: 220px;
+  text-align: center;
+}
+
+.object p {
+  margin: 0 0 0px 0;
+  padding: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .object {
+    width: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .object {
+    width: 90%;
+  }
+} 

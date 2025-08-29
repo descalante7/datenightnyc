@@ -1,0 +1,117 @@
+/* Chelsea-specific styles */
+.venue-info {
+  margin-top: -16px;
+  font-size: 0.8em;
+  line-height: 1.3;
+}
+
+.venue-info p {
+  margin: 2px 0;
+  color: #555;
+}
+
+.venue-info a {
+  color: #FF6B35;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.venue-info a:hover {
+  background-color: #FF6B35;
+  color: white;
+  text-decoration: underline;
+}
+
+.instagram-media {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.instagram-media > div {
+  padding: 4px !important;
+}
+
+.instagram-media p {
+  margin: 0 !important;
+  padding: 2px 0 !important;
+}
+
+.instagram-media a {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.instagram-media a p {
+  margin: 0 !important;
+  padding: 2px 0 !important;
+}
+
+.ig-wrapper {
+  width: 200px;
+  height: 250px;
+  margin: -8px auto 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ig-wrapper iframe {
+  transform: scale(0.35);
+  transform-origin: center;
+  width: 540px;
+  height: 600px;
+  border: 0;
+}
+
+/* Map styling */
+#map {
+  width: 100%;
+  height: 180px;
+  border-radius: 8px;
+  margin-top: 0;
+}
+
+/* Container background colors */
+.container:nth-child(1) {
+  background: #FFF8E1;
+}
+
+.container:nth-child(2) {
+  background: #E3F2FD;
+}
+
+/* Responsive Instagram embeds */
+@media (max-width: 1024px) {
+  .ig-wrapper {
+    width: 180px;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .ig-wrapper iframe {
+    transform: scale(0.33);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .ig-wrapper {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .ig-wrapper iframe {
+    transform: scale(1);
+    transform-origin: center;
+    width: 100%;
+    height: auto;
+  }
+} 

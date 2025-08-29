@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DateNYght - Clickable Manhattan Map</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #FFF3E0;
+      font-family: Arial, sans-serif;
+    }
+    .intro-text {
+      font-family: 'VT323', monospace;
+      font-size: 1em;
+      text-align: center;
+      color: #333;
+      margin-top: 12px;
+      margin-bottom: 0;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+    nav {
+      background-color: #111;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;               /* consistent spacing between items */
+      flex-wrap: nowrap;      /* keep on one line */
+      white-space: nowrap;    /* prevent wrapping */
+      overflow-x: auto;       /* allow horizontal scroll if needed */
+      -webkit-overflow-scrolling: touch;
+    }
+
+    nav .brand {
+      flex-grow: 1;
+      font-size: 1.0em;
+      font-weight: normal;
+      color: #FFA726; /* brand accent on dark header */
+      font-family: 'VT323', monospace;;
+    }
+
+    nav a {
+      font-family: 'VT323', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', monospace, sans-serif;
+      font-size: 0.6em;      /* smaller text */
+      color: white;
+      text-decoration: none;
+      margin-left: 0;        /* spacing handled by nav gap */
+      padding: 4px 6px;      /* slightly reduced padding */
+      border: 1px solid rgba(255, 255, 255, 0.12); /* faint tab outline */
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background-color: #222;
+      border-color: rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+    }
+
+    nav a:focus-visible {
+      outline: none;
+      border-color: #FFA726; /* clear focus ring using brand color */
+      box-shadow: 0 0 0 2px rgba(255, 167, 38, 0.25);
+    }
+
+    .map-container {
+      margin: -6px auto 0;
+      width: auto;
+      max-width: 90vw;          /* Keeps the same relative width as before */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .map-container img {
+      width: 100%;              /* Scale to container width */
+      height: auto;             /* Keep proportions */
+      max-height: 100vh;         /* Prevent the image from exceeding viewport height */
+      object-fit: contain;      /* Ensure no stretching */
+      display: block;
+    }
+
+
+    img {
+      height: auto;
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">DateNYght</div>
+    <a href="hh-till-8pm.html">HH till 8pm 🍹</a>
+    <a href="walk-in-works.html">Walk-in works 🚶</a>
+    <a href="#">Group Chat 💬</a>
+    <a href="fire-fits.html">Fire Fits 🔥</a>
+    <a href="upgrade-the-playlist.html">Upgrade the Playlist 💿</a>
+    <a href="am-i-cooked.html">Am I cooked? 🍳</a>
+  </nav>
+  <div class="intro-text">Where's the date?</div>
+  <div class="map-container">
+    <svg class="svg-map" viewBox="0 0 420 1000" xmlns="http://www.w3.org/2000/svg" aria-labelledby="title desc" role="img">
+      <title id="title">Manhattan Neighborhoods Map</title>
+      <desc id="desc">Clickable regions for Manhattan neighborhoods</desc>
+      <g class="map-content" transform="translate(0,8)">
+        <image href="manhattan-map.png" x="0" y="0" width="420" height="1000" preserveAspectRatio="xMidYMid meet" />
+
+        <g class="regions" fill="transparent" stroke="transparent" stroke-width="1">
+        <a xlink:href="neighborhoods/fidi.html"><title>FiDi</title><polygon class="region" points="67,941 70,968 121,979 145,962 164,935 180,915 190,896 148,882 124,897 88,891 86,897 79,863 52,874"/></a>
+        <a xlink:href="neighborhoods/chinatown.html"><title>Chinatown</title><polygon class="region" points="193,893 173,888 178,878 165,865 168,856 168,837 191,835 193,819 234,815 233,828 267,819 281,843"/></a>
+        <a xlink:href="neighborhoods/tribeca.html"><title>Tribeca</title><polygon class="region" points="170,886 149,878 125,894 86,888 68,815 167,835"/></a>
+        <a xlink:href="neighborhoods/lower-east-side.html"><title>Lower East Side</title><polygon class="region" points="284,842 265,818 234,829 235,813 197,817 193,777 325,760 327,813"/></a>
+        <a xlink:href="neighborhoods/soho.html"><title>Soho</title><polygon class="region" points="187,831 190,777 117,777 65,793 68,815"/></a>
+        <a xlink:href="neighborhoods/west-village.html"><title>West Village</title><polygon class="region" points="64,791 114,774 128,704 39,704 30,720"/></a>
+        <a xlink:href="neighborhoods/greenwich-village.html"><title>Greenwich Village</title><polygon class="region" points="116,773 191,775 182,702 132,703"/></a>
+        <a xlink:href="neighborhoods/east-village.html"><title>East Village</title><polygon class="region" points="195,773 325,756 317,703 183,703"/></a>
+        <a xlink:href="neighborhoods/stuytown.html"><title>Stuytown</title><polygon class="region" points="317,698 237,697 248,655 277,653"/></a>
+        <a xlink:href="neighborhoods/gramercy.html"><title>Gramercy</title><polygon class="region" points="236,698 250,649 215,650 219,627 196,628 180,693"/></a>
+        <a xlink:href="neighborhoods/flatiron.html"><title>Flatiron</title><polygon class="region" points="130,699 145,639 102,635 113,596 157,593 200,592 179,698"/></a>
+        <a xlink:href="chelsea.html"><title>Chelsea</title><polygon class="region" points="128,700 145,638 99,637 115,578 75,573 76,555 31,554 16,651 36,698"/></a>
+        <a xlink:href="neighborhoods/midtown.html"><title>Midtown</title><polygon class="region" points="232,464 141,466 113,592 113,593 197,588"/></a>
+        <a xlink:href="neighborhoods/midtown-east.html"><title>Midtown East</title><polygon class="region" points="287,553 316,464 234,463 211,549"/></a>
+        <a xlink:href="neighborhoods/lincoln-square.html"><title>Lincoln Square</title><polygon class="region" points="139,465 158,387 69,385 52,464"/></a>
+        <a xlink:href="neighborhoods/ues.html"><title>Upper East Side</title><polygon class="region" points="208,462 316,461 377,306 350,265 367,233 375,186 360,184 356,193 320,191 325,182 276,180"/></a>
+        <a xlink:href="neighborhoods/uws.html"><title>Upper West Side</title><polygon class="region" points="205,191 160,384 68,382 110,189"/></a>
+        <a xlink:href="neighborhoods/harlem.html"><title>Harlem</title><polygon class="region" points="217,103 214,120 202,123 194,154 202,172 198,187 273,188 280,148 275,133 281,116 291,114 293,102"/></a>
+        <a xlink:href="neighborhoods/spanish-harlem.html"><title>Spanish Harlem</title><polygon class="region" points="280,178 327,179 326,192 355,193 358,182 376,182 406,143 389,103 293,106 294,116 282,116 279,133"/></a>
+        <a xlink:href="neighborhoods/inwood.html"><title>Inwood</title><polygon class="region" points="128,106 110,189 193,188 200,173 192,158 199,122 211,118 216,104"/></a>
+        <a xlink:href="neighborhoods/hells-kitchen.html"><title>Hell's Kitchen</title><polygon class="region" points="114,575 72,573 78,553 29,550 52,470 139,471"/></a>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <style>
+    /* Fit the full map on screen without scrolling while preserving aspect ratio */
+    .svg-map { height: 85vh; width: auto; display: block; border-radius: 8px; max-width: 90vw; }
+    .regions .region { cursor: pointer; transition: fill 0.15s ease, stroke 0.15s ease; }
+    .regions .region:hover { fill: rgba(255, 167, 38, 0.20); stroke: #FFA726; }
+  </style>
+</body>
+</html>

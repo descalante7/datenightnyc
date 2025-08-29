@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Am I cooked? | DateNYght</title>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    nav { background-color: #FFA726; padding: 12px 24px; display: flex; align-items: center; }
+    .brand { font-family: 'VT323', monospace; color: white; flex-grow: 1; }
+    .back-button { color: white; text-decoration: none; margin-right: 12px; }
+    
+    .question-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      color: white;
+    }
+    
+    .question-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .question-icon {
+      font-size: 2em;
+      margin-right: 15px;
+    }
+    
+    .question-title {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin: 0;
+    }
+    
+    .question-text {
+      font-size: 1.1em;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 8px;
+    }
+    
+    .advice-section {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .advice-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #FFD700;
+    }
+    
+    .comments-section {
+      margin-top: 20px;
+    }
+    
+    .comment {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+    
+    .comment-form {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    
+    .form-group textarea {
+      height: 100px;
+      resize: vertical;
+    }
+    
+    .submit-btn {
+      background: #FFD700;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+      background: #FFED4E;
+    }
+    
+    .submit-question {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+      border-radius: 12px;
+      padding: 25px;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="back-button">&#8592; Back</a>
+    <div class="brand">DateNYght</div>
+  </nav>
+  <div class="content">
+    <h2>Am I cooked? 🍳</h2>
+    <p>Real dating dilemmas, real advice. Submit your own or read the latest.</p>
+        
+        <!-- Featured Question -->
+        <div class="question-card">
+          <div class="question-header">
+            <div class="question-icon">🤔</div>
+            <h3 class="question-title">Double Text Disaster</h3>
+          </div>
+          
+          <div class="question-text">
+            "I matched with this girl on Hinge last week, we had a great convo and I asked her out. She said yes but then ghosted me when I tried to confirm the day before. I double texted her saying 'Hey, just checking if we're still on for tomorrow?' and she still hasn't responded. It's been 2 days. Am I cooked or should I try one more time?"
+          </div>
+          
+          <div class="advice-section">
+            <div class="advice-title">💡 DateNYght Advice:</div>
+            <p>Listen soldier, you're not cooked yet, but you're definitely in the danger zone. Here's the deal:</p>
+            <ul>
+              <li><strong>Don't triple text</strong> - You've already double texted, that's your limit</li>
+              <li><strong>She's probably not interested</strong> - If someone wants to see you, they'll make it happen</li>
+              <li><strong>Move on gracefully</strong> - Focus on other matches, don't waste energy on someone who's not putting in effort</li>
+              <li><strong>Learn from it</strong> - Next time, get a solid confirmation within 24 hours of asking</li>
+            </ul>
+            <p><strong>Verdict:</strong> You're not cooked, but this one's probably done. Time to swipe right on some new prospects! 💪</p>
+          </div>
+          
+          <div class="comments-section">
+            <h4>💬 Community Advice:</h4>
+            
+            <div class="comment">
+              <div class="comment-header">
+                <span><strong>Sarah, 26</strong></span>
+                <span>2 hours ago</span>
+              </div>
+              <p>As a girl, if I'm interested I'll respond within hours. If I'm not sure, I might take a day. But 2 days with no response? She's either super busy or just not that into you. Don't waste your time!</p>
+            </div>
+            
+            <div class="comment">
+              <div class="comment-header">
+                <span><strong>Mike, 29</strong></span>
+                <span>5 hours ago</span>
+              </div>
+              <p>Been there bro. Double text is fine, triple text is desperate. Cut your losses and move on. Plenty of fish in the sea!</p>
+            </div>
+            
+            <div class="comment">
+              <div class="comment-header">
+                <span><strong>Emma, 24</strong></span>
+                <span>1 day ago</span>
+              </div>
+              <p>Sometimes life gets crazy and people forget to respond. But if she was really interested, she'd make time. Don't chase someone who's not chasing you back.</p>
+            </div>
+            
+                         <!-- Comment Form -->
+             <div class="comment-form">
+               <h4>Add Your Advice:</h4>
+               <!-- Google Form Embed for Comments - Replace with your comment form URL -->
+               <iframe 
+                 src="https://docs.google.com/forms/d/e/YOUR_COMMENT_FORM_ID/viewform?embedded=true" 
+                 width="100%" 
+                 height="400" 
+                 frameborder="0" 
+                 marginheight="0" 
+                 marginwidth="0">
+                 Loading…
+               </iframe>
+             </div>
+          </div>
+        </div>
+        
+                 <!-- Submit Your Own Question -->
+         <div class="submit-question">
+           <h3>🤷‍♂️ Got a dating dilemma?</h3>
+           <p>Submit your own question and get advice from the DateNYght community!</p>
+           
+           <!-- Google Form Embed - Replace the src with your actual form URL -->
+           <iframe 
+             src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true" 
+             width="100%" 
+             height="600" 
+             frameborder="0" 
+             marginheight="0" 
+             marginwidth="0">
+             Loading…
+           </iframe>
+           
+           <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">
+             📧 Responses will be sent to your email and reviewed for posting
+           </p>
+                  </div>
+       </div>
+   </div>
+
+  <script>
+    // Simple form handling - you can replace with Formspree or similar service
+    document.getElementById('commentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thanks for your advice! (In a real app, this would be sent to a server)');
+      this.reset();
+    });
+    
+    document.getElementById('questionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Question submitted! We\'ll review and post it soon. (In a real app, this would be sent to a server)');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
