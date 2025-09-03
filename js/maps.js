@@ -6,8 +6,68 @@ function initMap() {
   
   let casualVenues, upscaleVenues, mapCenter;
   
+  // Flatiron venues
+  if (currentPage.includes('flatiron') || currentPage.includes('flatiron.html') || currentPage.includes('/neighborhoods/flatiron')) {
+    console.log('Loading Flatiron venues');
+    casualVenues = {
+      bounceSportingClub: { lat: 40.7417, lng: -73.9931, name: "Bounce Sporting Club" },
+      cosme: { lat: 40.7407, lng: -73.9896, name: "Cosme" },
+      flatironHall: { lat: 40.7446, lng: -73.9898, name: "Flatiron Hall" }
+    };
+    upscaleVenues = {};
+    mapCenter = casualVenues.bounceSportingClub;
+    console.log('Map center:', mapCenter);
+  }
+  // Gramercy venues
+  else if (currentPage.includes('gramercy') || currentPage.includes('gramercy.html') || currentPage.includes('/neighborhoods/gramercy')) {
+    console.log('Loading Gramercy venues');
+    casualVenues = {
+      petesTavern: { lat: 40.7369, lng: -73.9867, name: "Pete's Tavern" },
+      barbounia: { lat: 40.7393, lng: -73.9877, name: "Barbounia" },
+      mollysPub: { lat: 40.7399, lng: -73.9847, name: "Molly's Pub" }
+    };
+    upscaleVenues = {};
+    mapCenter = casualVenues.petesTavern;
+    console.log('Map center:', mapCenter);
+  }
+  // Inwood venues
+  else if (currentPage.includes('inwood') || currentPage.includes('inwood.html') || currentPage.includes('/neighborhoods/inwood')) {
+    console.log('Loading Inwood venues');
+    casualVenues = {
+      tryonPublicHouse: { lat: 40.8673, lng: -73.9210, name: "Tryon Public House" },
+      indianRoadCafe: { lat: 40.8747, lng: -73.9184, name: "Indian Road Café" },
+      tubbyHookTavern: { lat: 40.8692, lng: -73.9213, name: "Tubby Hook Tavern" }
+    };
+    upscaleVenues = {};
+    mapCenter = casualVenues.tryonPublicHouse;
+    console.log('Map center:', mapCenter);
+  }
+  // Lincoln Square venues
+  else if (currentPage.includes('lincoln-square') || currentPage.includes('lincoln-square.html') || currentPage.includes('/neighborhoods/lincoln-square')) {
+    console.log('Loading Lincoln Square venues');
+    casualVenues = {
+      barBoulud: { lat: 40.7695, lng: -73.9814, name: "Bar Boulud" },
+      atlanticGrill: { lat: 40.7712, lng: -73.9816, name: "Atlantic Grill" },
+      lincolnSquareSteak: { lat: 40.7770, lng: -73.9830, name: "Lincoln Square Steak" }
+    };
+    upscaleVenues = {};
+    mapCenter = casualVenues.barBoulud;
+    console.log('Map center:', mapCenter);
+  }
+  // Lower East Side venues
+  else if (currentPage.includes('lower-east-side') || currentPage.includes('lower-east-side.html') || currentPage.includes('/neighborhoods/lower-east-side')) {
+    console.log('Loading Lower East Side venues');
+    casualVenues = {
+      theMagician: { lat: 40.7209, lng: -73.9878, name: "The Magician" },
+      beautyAndEssex: { lat: 40.7214, lng: -73.9889, name: "Beauty & Essex" },
+      loreleyBeerGarden: { lat: 40.7211, lng: -73.9925, name: "Loreley Beer Garden" }
+    };
+    upscaleVenues = {};
+    mapCenter = casualVenues.theMagician;
+    console.log('Map center:', mapCenter);
+  }
   // Midtown East venues
-  if (currentPage.includes('midtown-east') || currentPage.includes('midtown-east.html') || currentPage.includes('/neighborhoods/midtown-east')) {
+  else if (currentPage.includes('midtown-east') || currentPage.includes('midtown-east.html') || currentPage.includes('/neighborhoods/midtown-east')) {
     console.log('Loading Midtown East venues');
     casualVenues = {
       hornyRam: { lat: 40.7574, lng: -73.9709, name: "The Horny Ram" },
