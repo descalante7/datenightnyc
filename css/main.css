@@ -74,6 +74,8 @@ nav {
   flex: 0 0 auto;
   width: 220px;
   text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .object p {
@@ -87,11 +89,15 @@ nav {
   margin-top: 8px;
   font-size: 0.8em;
   line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .venue-info p {
   margin: 4px 0;
   color: #555;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .venue-info a {
