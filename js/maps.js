@@ -161,8 +161,8 @@ function initMap() {
       bar169: { lat: 40.7209, lng: -73.9873, name: "169 Bar" }
     };
     upscaleVenues = {
-      swanRoom: { lat: 40.7160, lng: -73.9930, name: "Swan Room" },
-      leDive: { lat: 40.7160, lng: -73.9930, name: "Le Dive" }
+      swanRoom: { lat: 40.7162, lng: -73.9925, name: "Swan Room" },
+      leDive: { lat: 40.7158, lng: -73.9940, name: "Le Dive" }
     };
     mapCenter = casualVenues.parcelleWineBar;
     console.log('Map center:', mapCenter);
