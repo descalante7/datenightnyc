@@ -3,13 +3,19 @@ function initMap() {
   // Get current page to determine which venues to show
   const currentPage = window.location.pathname;
   const currentPageFull = window.location.href;
+  const currentPageLower = currentPage.toLowerCase();
+  const currentPageFullLower = currentPageFull.toLowerCase();
+  
+  console.log('=== MAP INITIALIZATION ===');
   console.log('Current page path:', currentPage);
   console.log('Current page full URL:', currentPageFull);
+  console.log('Current page lower:', currentPageLower);
+  console.log('Current page full lower:', currentPageFullLower);
   
   let casualVenues, upscaleVenues, mapCenter;
   
   // Flatiron venues
-  if (currentPage.includes('flatiron') || currentPage.includes('flatiron.html') || currentPage.includes('/neighborhoods/flatiron')) {
+  if (currentPageLower.includes('flatiron') || currentPageFullLower.includes('flatiron')) {
     console.log('Loading Flatiron venues');
     casualVenues = {
       bounceSportingClub: { lat: 40.7417, lng: -73.9931, name: "Bounce Sporting Club" },
@@ -54,18 +60,6 @@ function initMap() {
     };
     upscaleVenues = {};
     mapCenter = casualVenues.barBoulud;
-    console.log('Map center:', mapCenter);
-  }
-  // Lower East Side venues
-  else if (currentPage.includes('lower-east-side') || currentPage.includes('lower-east-side.html') || currentPage.includes('/neighborhoods/lower-east-side')) {
-    console.log('Loading Lower East Side venues');
-    casualVenues = {
-      theMagician: { lat: 40.7209, lng: -73.9878, name: "The Magician" },
-      beautyAndEssex: { lat: 40.7214, lng: -73.9889, name: "Beauty & Essex" },
-      loreleyBeerGarden: { lat: 40.7211, lng: -73.9925, name: "Loreley Beer Garden" }
-    };
-    upscaleVenues = {};
-    mapCenter = casualVenues.theMagician;
     console.log('Map center:', mapCenter);
   }
   // Midtown East venues
@@ -128,16 +122,79 @@ function initMap() {
     mapCenter = casualVenues.pennyFarthing;
     console.log('Map center:', mapCenter);
   }
+  // Soho venues
+  else if (currentPageLower.includes('soho') || currentPageFullLower.includes('soho')) {
+    console.log('Loading Soho venues');
+    casualVenues = {
+      crosbyStHotel: { lat: 40.7220, lng: -73.9980, name: "Crosby St Hotel" },
+      cleveland19: { lat: 40.7218, lng: -73.9972, name: "19 Cleveland" },
+      springLounge: { lat: 40.7224, lng: -73.9981, name: "Spring Lounge" }
+    };
+    upscaleVenues = {
+      littlePrince: { lat: 40.7243, lng: -73.9987, name: "Little Prince" },
+      corkWineBar: { lat: 40.7230, lng: -73.9990, name: "Cork Wine Bar" }
+    };
+    mapCenter = casualVenues.crosbyStHotel;
+    console.log('Map center:', mapCenter);
+  }
   // Tribeca venues
-  else if (currentPage.includes('tribeca') || currentPage.includes('tribeca.html') || currentPage.includes('/neighborhoods/tribeca')) {
+  else if (currentPageLower.includes('tribeca') || currentPageFullLower.includes('tribeca')) {
     console.log('Loading Tribeca venues');
     casualVenues = {
-      anejoTribeca: { lat: 40.7196, lng: -74.0042, name: "Añejo Tribeca" },
-      terroirTribeca: { lat: 40.7176, lng: -74.0093, name: "Terroir Tribeca" },
-      mudville9: { lat: 40.7156, lng: -74.0082, name: "Mudville 9" }
+      tinysBar: { lat: 40.7195, lng: -74.0085, name: "Tiny's & the Bar Upstairs" },
+      terroir: { lat: 40.7176, lng: -74.0093, name: "Terroir" },
+      nancysWhiskeyPub: { lat: 40.7190, lng: -74.0075, name: "Nancy's Whiskey Pub" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.anejoTribeca;
+    upscaleVenues = {
+      fouquets: { lat: 40.7185, lng: -74.0095, name: "Fouquet's" },
+      greenwichStreetTavern: { lat: 40.7190, lng: -74.0097, name: "Greenwich Street Tavern" }
+    };
+    mapCenter = casualVenues.tinysBar;
+    console.log('Map center:', mapCenter);
+  }
+  // Lower East Side venues
+  else if (currentPageLower.includes('lower-east-side') || currentPageLower.includes('les') || currentPageFullLower.includes('lower-east-side') || currentPageFullLower.includes('les')) {
+    console.log('Loading Lower East Side venues');
+    casualVenues = {
+      parcelleWineBar: { lat: 40.7200, lng: -73.9870, name: "Parcelle Wine Bar" },
+      kikis: { lat: 40.7200, lng: -73.9870, name: "Kiki's" },
+      bar169: { lat: 40.7209, lng: -73.9873, name: "169 Bar" }
+    };
+    upscaleVenues = {
+      swanRoom: { lat: 40.7160, lng: -73.9930, name: "Swan Room" },
+      leDive: { lat: 40.7160, lng: -73.9930, name: "Le Dive" }
+    };
+    mapCenter = casualVenues.parcelleWineBar;
+    console.log('Map center:', mapCenter);
+  }
+  // Chinatown venues
+  else if (currentPageLower.includes('chinatown') || currentPageFullLower.includes('chinatown')) {
+    console.log('Loading Chinatown venues');
+    casualVenues = {
+      theRiver: { lat: 40.7165, lng: -73.9960, name: "The River" },
+      elSalzaon: { lat: 40.7160, lng: -73.9965, name: "El Salzaon" },
+      whiskeyTavern: { lat: 40.7160, lng: -73.9965, name: "Whiskey Tavern" }
+    };
+    upscaleVenues = {
+      missionChinese: { lat: 40.7165, lng: -73.9960, name: "Mission Chinese" },
+      asiaRoma: { lat: 40.7160, lng: -73.9965, name: "Asia Roma" }
+    };
+    mapCenter = casualVenues.theRiver;
+    console.log('Map center:', mapCenter);
+  }
+  // Financial District venues
+  else if (currentPageLower.includes('fidi') || currentPageFullLower.includes('fidi')) {
+    console.log('Loading Financial District venues');
+    casualVenues = {
+      deadRabbit: { lat: 40.7072, lng: -74.0108, name: "Dead Rabbit" },
+      stoneStreetTavern: { lat: 40.7048, lng: -74.0108, name: "Stone Street Tavern" },
+      ulysses: { lat: 40.7049, lng: -74.0109, name: "Ulysses" }
+    };
+    upscaleVenues = {
+      theBedford: { lat: 40.7048, lng: -74.0108, name: "The Bedford" },
+      frauncesTavern: { lat: 40.7045, lng: -74.0105, name: "Fraunces Tavern" }
+    };
+    mapCenter = casualVenues.deadRabbit;
     console.log('Map center:', mapCenter);
   }
   // Upper East Side venues
@@ -214,8 +271,24 @@ function initMap() {
     upscaleVenues = {};
     mapCenter = casualVenues.amelieWestVillage;
     console.log('Map center:', mapCenter);
+  }
+  // Chelsea venues
+  else if (currentPage.includes('chelsea') || currentPage.includes('chelsea.html') || currentPage.includes('/neighborhoods/chelsea') || currentPageFull.includes('chelsea')) {
+    console.log('Loading Chelsea venues');
+    casualVenues = {
+      crownAlley: { lat: 40.742857, lng: -74.000497, name: "Crown Alley" },
+      motelMorris: { lat: 40.74071, lng: -73.99743, name: "Motel Morris" },
+      peterMcManus: { lat: 40.741469, lng: -73.996948, name: "Peter McManus" }
+    };
+    upscaleVenues = {
+      chelseaLivingRoom: { lat: 40.7389, lng: -74.0007, name: "Chelsea Living Room" },
+      graces: { lat: 40.7389, lng: -74.0005, name: "Grace's" }
+    };
+    mapCenter = casualVenues.crownAlley;
+    console.log('Map center:', mapCenter);
   } else {
-    // Default Chelsea venues
+    // Default fallback - should not happen if all neighborhoods are properly defined
+    console.warn('No neighborhood match found, using default. Page path:', currentPage, 'Full URL:', currentPageFull);
     casualVenues = {
       crownAlley: { lat: 40.742857, lng: -74.000497, name: "Crown Alley" },
       motelMorris: { lat: 40.74071, lng: -73.99743, name: "Motel Morris" },
@@ -241,20 +314,25 @@ function initMap() {
   }
 
   // Create first map centered on the appropriate venue
+  console.log("Creating map1 with center:", mapCenter);
+  console.log("Casual venues to add:", Object.keys(casualVenues));
+  
   const map1 = new google.maps.Map(mapElement1, {
     zoom: 12,
     center: mapCenter
   });
-  console.log("Map1 created");
+  console.log("Map1 created successfully");
 
   // Add markers for casual venues to map1
   Object.values(casualVenues).forEach(venue => {
+    console.log("Adding marker to map1:", venue.name, "at", venue.lat, venue.lng);
     new google.maps.Marker({
       position: { lat: venue.lat, lng: venue.lng },
       map: map1,
       title: venue.name
     });
   });
+  console.log("Map1 markers added, total:", Object.keys(casualVenues).length);
 
   // Create second map - show upscale venues only
   console.log("Checking for map2 - element exists:", !!mapElement2, "upscale venues count:", Object.keys(upscaleVenues).length);

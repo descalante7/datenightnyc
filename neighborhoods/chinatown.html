@@ -27,10 +27,11 @@
             </p>
           </div>
           <div class="venue-info">
-            <p><strong>[VENUE NAME]</strong>: <a href="[VENUE WEBSITE]" target="_blank">Website</a></p>
-            <p><strong>Happy Hour:</strong> [HAPPY HOUR INFO]</p>
-            <p><strong>Expected Check:</strong> [PRICE RANGE]</p>
-            <p><strong>Reservations:</strong> [RESERVATION INFO]</p>
+            <p><strong>The River</strong>: <a href="https://www.therivernewyork.com/" target="_blank">Website</a></p>
+            <p><strong>Address:</strong> 102 Bayard St, New York, NY 10013</p>
+            <p><strong>Happy Hour:</strong> 5-7pm Mon-Fri</p>
+            <p><strong>Expected Check:</strong> $50-70 (2 drinks each)</p>
+            <p><strong>Reservations:</strong> Recommended - <a href="https://resy.com/cities/ny/the-river" target="_blank">Resy</a></p>
           </div>
         </div>
 
@@ -43,10 +44,11 @@
             </p>
           </div>
           <div class="venue-info">
-            <p><strong>[VENUE NAME]</strong>: <a href="[VENUE WEBSITE]" target="_blank">Website</a></p>
-            <p><strong>Happy Hour:</strong> [HAPPY HOUR INFO]</p>
-            <p><strong>Expected Check:</strong> [PRICE RANGE]</p>
-            <p><strong>Reservations:</strong> [RESERVATION INFO]</p>
+            <p><strong>El Salzaon</strong>: <a href="https://www.instagram.com/elsazon_rd83/" target="_blank">Instagram</a></p>
+            <p><strong>Address:</strong> 83 Baxter St, New York, NY 10013</p>
+            <p><strong>Happy Hour:</strong> No HH</p>
+            <p><strong>Expected Check:</strong> $40-60 (casual bites + drinks)</p>
+            <p><strong>Reservations:</strong> Walk-ins welcome</p>
           </div>
         </div>
         
@@ -59,10 +61,11 @@
             </p>
           </div>
           <div class="venue-info">
-            <p><strong>[VENUE NAME]</strong>: <a href="[VENUE WEBSITE]" target="_blank">Website</a></p>
-            <p><strong>Happy Hour:</strong> [HAPPY HOUR INFO]</p>
-            <p><strong>Expected Check:</strong> [PRICE RANGE]</p>
-            <p><strong>Reservations:</strong> [RESERVATION INFO]</p>
+            <p><strong>Whiskey Tavern</strong>: <a href="https://whiskeytavernnyc.com/" target="_blank">Website</a></p>
+            <p><strong>Address:</strong> 79 Baxter St, New York, NY 10013</p>
+            <p><strong>Happy Hour:</strong> Daily 4-8pm</p>
+            <p><strong>Expected Check:</strong> $40-60 (2-3 drinks each)</p>
+            <p><strong>Reservations:</strong> Walk-ins welcome</p>
           </div>
         </div>
         
@@ -72,18 +75,25 @@
       </div>
     </div>
 
-    <script async src="//www.instagram.com/embed.js"></script>
+    <script async src="https://www.instagram.com/embed.js"></script>
     <script>
       window.addEventListener("load", () => {
         if (window.instgrm) {
           window.instgrm.Embeds.process();
+        } else {
+          // Retry if script hasn't loaded yet
+          setTimeout(() => {
+            if (window.instgrm) {
+              window.instgrm.Embeds.process();
+            }
+          }, 1000);
         }
       });
     </script>
 
     <!-- Google Maps Script -->
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgJSzQOi7AIFOzaePFptVrLYZa8Jl9Muw&libraries=geometry"></script>
-    <script src="../js/maps.js"></script>
+    <script src="../js/maps.js?v=3"></script>
 
     <!-- Second Container -->
     <div class="container">
@@ -98,16 +108,16 @@
             </p>
           </div>
           <div class="venue-info">
-            <p><strong>[VENUE NAME]</strong>: <a href="[VENUE WEBSITE]" target="_blank">Website</a></p>
-            <p><strong>Happy Hour:</strong> [HAPPY HOUR INFO]</p>
-            <p><strong>Expected Check:</strong> [PRICE RANGE]</p>
-            <p><strong>Reservations:</strong> [RESERVATION INFO]</p>
+            <p><strong>Mission Chinese</strong>: <a href="https://www.missionchinesefood.com/" target="_blank">Website</a></p>
+            <p><strong>Address:</strong> 45 Mott St, New York, NY 10013</p>
+            <p><strong>Happy Hour:</strong> No HH</p>
+            <p><strong>Expected Check:</strong> $80-120 (dinner + drinks)</p>
+            <p><strong>Reservations:</strong> Recommended - <a href="https://resy.com/cities/ny/mission-chinese" target="_blank">Resy</a></p>
           </div>
         </div>
 
         <div class="object">
-        
-          <p>Hi-low action 🍺</p>
+          <p>Seal the Deal</p>
           <div class="ig-wrapper">
             <!-- Instagram embed placeholder -->
             <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
@@ -115,10 +125,11 @@
             </p>
           </div>
           <div class="venue-info">
-            <p><strong>[VENUE NAME]</strong>: <a href="[VENUE WEBSITE]" target="_blank">Website</a></p>
-            <p><strong>Happy Hour:</strong> [HAPPY HOUR INFO]</p>
-            <p><strong>Expected Check:</strong> [PRICE RANGE]</p>
-            <p><strong>Reservations:</strong> [RESERVATION INFO]</p>
+            <p><strong>Asia Roma</strong>: <a href="https://www.asiaroma.com/" target="_blank">Website</a></p>
+            <p><strong>Address:</strong> 40 Mulberry St, New York, NY 10013</p>
+            <p><strong>Happy Hour:</strong> 5-7pm Mon-Fri</p>
+            <p><strong>Expected Check:</strong> $60-90 (2-3 drinks each)</p>
+            <p><strong>Reservations:</strong> Recommended - <a href="https://www.opentable.com/r/asia-roma-new-york" target="_blank">Opentable</a></p>
           </div>
         </div>
         

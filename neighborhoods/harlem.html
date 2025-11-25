@@ -72,11 +72,18 @@
       </div>
     </div>
 
-    <script async src="//www.instagram.com/embed.js"></script>
+    <script async src="https://www.instagram.com/embed.js"></script>
     <script>
       window.addEventListener("load", () => {
         if (window.instgrm) {
           window.instgrm.Embeds.process();
+        } else {
+          // Retry if script hasn't loaded yet
+          setTimeout(() => {
+            if (window.instgrm) {
+              window.instgrm.Embeds.process();
+            }
+          }, 1000);
         }
       });
     </script>
@@ -107,7 +114,7 @@
 
         <div class="object">
         
-          <p>Hi-low action 🍺</p>
+          <p>Seal the Deal</p>
           <div class="ig-wrapper">
             <!-- Instagram embed placeholder -->
             <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
