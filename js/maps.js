@@ -2,7 +2,9 @@
 function initMap() {
   // Get current page to determine which venues to show
   const currentPage = window.location.pathname;
+  const currentPageFull = window.location.href;
   console.log('Current page path:', currentPage);
+  console.log('Current page full URL:', currentPageFull);
   
   let casualVenues, upscaleVenues, mapCenter;
   
@@ -144,9 +146,12 @@ function initMap() {
     casualVenues = {
       theJeffrey: { lat: 40.7605, lng: -73.9627, name: "The Jeffrey" },
       uva: { lat: 40.7716, lng: -73.9559, name: "Uva" },
+      ryansDaughter: { lat: 40.7785, lng: -73.9515, name: "Ryan's Daughter" }
+    };
+    upscaleVenues = {
+      piccolaCucina: { lat: 40.7620, lng: -73.9680, name: "Piccola Cucina" },
       thePenrose: { lat: 40.7747, lng: -73.9529, name: "The Penrose" }
     };
-    upscaleVenues = {};
     mapCenter = casualVenues.theJeffrey;
     console.log('Map center:', mapCenter);
   }
@@ -227,6 +232,9 @@ function initMap() {
   const mapElement1 = document.getElementById("map");
   const mapElement2 = document.getElementById("map2");
 
+  console.log("Map1 element:", !!mapElement1);
+  console.log("Map2 element:", !!mapElement2);
+
   if (!mapElement1) {
     console.error("Map element not found");
     return;
@@ -237,20 +245,10 @@ function initMap() {
     zoom: 12,
     center: mapCenter
   });
+  console.log("Map1 created");
 
-  // Create second map (only if upscale venues exist and map element exists)
-  let map2 = null;
-  if (mapElement2 && Object.keys(upscaleVenues).length > 0) {
-    map2 = new google.maps.Map(mapElement2, {
-      zoom: 12,
-      center: Object.values(upscaleVenues)[0]
-    });
-  }
-
-  // Add markers for casual venues
-  console.log('Adding casual venues:', casualVenues);
+  // Add markers for casual venues to map1
   Object.values(casualVenues).forEach(venue => {
-    console.log('Adding marker for:', venue.name, 'at', venue.lat, venue.lng);
     new google.maps.Marker({
       position: { lat: venue.lat, lng: venue.lng },
       map: map1,
@@ -258,25 +256,110 @@ function initMap() {
     });
   });
 
-  // Add markers for upscale venues (only if map2 exists)
-  if (map2) {
+  // Create second map - show upscale venues only
+  console.log("Checking for map2 - element exists:", !!mapElement2, "upscale venues count:", Object.keys(upscaleVenues).length);
+  console.log("Upscale venues:", upscaleVenues);
+  
+  if (mapElement2 && Object.keys(upscaleVenues).length > 0) {
+    console.log("Creating map2 with upscale venues:", Object.keys(upscaleVenues));
+    
+    // Calculate center point for upscale venues
+    const upscaleVenuesArray = Object.values(upscaleVenues);
+    const avgLat = upscaleVenuesArray.reduce((sum, v) => sum + v.lat, 0) / upscaleVenuesArray.length;
+    const avgLng = upscaleVenuesArray.reduce((sum, v) => sum + v.lng, 0) / upscaleVenuesArray.length;
+    
+    console.log("Map2 center (upscale venues):", avgLat, avgLng);
+    
+    const map2 = new google.maps.Map(mapElement2, {
+      zoom: 12,
+      center: { lat: avgLat, lng: avgLng }
+    });
+    console.log("Map2 created:", !!map2);
+
+    // Add markers for upscale venues only
+    console.log("Adding upscale venue markers to map2:");
     Object.values(upscaleVenues).forEach(venue => {
+      console.log("  - Adding marker for:", venue.name, "at", venue.lat, venue.lng);
       new google.maps.Marker({
         position: { lat: venue.lat, lng: venue.lng },
         map: map2,
         title: venue.name
       });
     });
+    
+    // Fit bounds to show all upscale venue markers
+    if (upscaleVenuesArray.length > 1) {
+      const bounds = new google.maps.LatLngBounds();
+      upscaleVenuesArray.forEach(venue => {
+        bounds.extend({ lat: venue.lat, lng: venue.lng });
+      });
+      map2.fitBounds(bounds);
+    }
+    
+    console.log("Map2 markers added for upscale venues");
+  } else if (mapElement2) {
+    console.log("Map2 element exists but no upscale venues. Count:", Object.keys(upscaleVenues).length);
+  } else {
+    console.error("Map2 element not found in DOM");
+    // Try to find it again after a delay
+    setTimeout(() => {
+      const mapElement2Retry = document.getElementById("map2");
+      if (mapElement2Retry && Object.keys(upscaleVenues).length > 0) {
+        console.log("Found map2 on retry, creating map with upscale venues...");
+        const upscaleVenuesArray = Object.values(upscaleVenues);
+        const avgLat = upscaleVenuesArray.reduce((sum, v) => sum + v.lat, 0) / upscaleVenuesArray.length;
+        const avgLng = upscaleVenuesArray.reduce((sum, v) => sum + v.lng, 0) / upscaleVenuesArray.length;
+        
+        const map2 = new google.maps.Map(mapElement2Retry, {
+          zoom: 12,
+          center: { lat: avgLat, lng: avgLng }
+        });
+        
+        Object.values(upscaleVenues).forEach(venue => {
+          new google.maps.Marker({
+            position: { lat: venue.lat, lng: venue.lng },
+            map: map2,
+            title: venue.name
+          });
+        });
+        
+        if (upscaleVenuesArray.length > 1) {
+          const bounds = new google.maps.LatLngBounds();
+          upscaleVenuesArray.forEach(venue => {
+            bounds.extend({ lat: venue.lat, lng: venue.lng });
+          });
+          map2.fitBounds(bounds);
+        }
+      } else {
+        console.error("Map2 element still not found after retry or no upscale venues");
+      }
+    }, 1000);
   }
+
 }
 
 // Initialize map when page loads
+function initializeMaps() {
+  // Wait for Google Maps API to be available
+  if (typeof google !== 'undefined' && google.maps) {
+    initMap();
+  } else {
+    // Retry if Google Maps API hasn't loaded yet
+    setTimeout(initializeMaps, 100);
+  }
+}
+
+// Initialize when DOM is fully ready - use window load to ensure everything is parsed
 window.addEventListener("load", () => {
-  // Small delay to ensure DOM is fully loaded
-  setTimeout(initMap, 100);
+  setTimeout(initializeMaps, 300);
 });
 
-// Also initialize when DOM is ready
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(initMap, 100);
-}); 
+// Also try on DOMContentLoaded as backup
+if (document.readyState === 'loading') {
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(initializeMaps, 500);
+  });
+} else {
+  // DOM is already ready, but wait a bit more
+  setTimeout(initializeMaps, 500);
+} 
