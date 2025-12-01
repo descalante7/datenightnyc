@@ -18,24 +18,30 @@ function initMap() {
   if (currentPageLower.includes('flatiron') || currentPageFullLower.includes('flatiron')) {
     console.log('Loading Flatiron venues');
     casualVenues = {
-      bounceSportingClub: { lat: 40.7417, lng: -73.9931, name: "Bounce Sporting Club" },
-      cosme: { lat: 40.7407, lng: -73.9896, name: "Cosme" },
-      flatironHall: { lat: 40.7446, lng: -73.9898, name: "Flatiron Hall" }
+      ivoryPeacock: { lat: 40.7440, lng: -73.9903, name: "The Ivory Peacock" },
+      gramercyTavern: { lat: 40.7385, lng: -73.9880, name: "Gramercy Tavern" },
+      storeHouse: { lat: 40.7455, lng: -73.9910, name: "Store House" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.bounceSportingClub;
+    upscaleVenues = {
+      blackbarn: { lat: 40.7435, lng: -73.9885, name: "Blackbarn" },
+      flatironRoom: { lat: 40.7440, lng: -73.9903, name: "The Flatiron Room" }
+    };
+    mapCenter = casualVenues.ivoryPeacock;
     console.log('Map center:', mapCenter);
   }
   // Gramercy venues
   else if (currentPage.includes('gramercy') || currentPage.includes('gramercy.html') || currentPage.includes('/neighborhoods/gramercy')) {
     console.log('Loading Gramercy venues');
     casualVenues = {
-      petesTavern: { lat: 40.7369, lng: -73.9867, name: "Pete's Tavern" },
-      barbounia: { lat: 40.7393, lng: -73.9877, name: "Barbounia" },
-      mollysPub: { lat: 40.7399, lng: -73.9847, name: "Molly's Pub" }
+      sevenSins: { lat: 40.7410, lng: -73.9850, name: "Seven Sins" },
+      casaMono: { lat: 40.7352, lng: -73.9877, name: "Casa Mono" },
+      shadesOfGreen: { lat: 40.7345, lng: -73.9875, name: "Shades of Green" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.petesTavern;
+    upscaleVenues = {
+      gramercyTavern: { lat: 40.7385, lng: -73.9880, name: "Gramercy Tavern" },
+      dom: { lat: 40.7400, lng: -73.9865, name: "Dom" }
+    };
+    mapCenter = casualVenues.sevenSins;
     console.log('Map center:', mapCenter);
   }
   // Inwood venues
@@ -46,7 +52,10 @@ function initMap() {
       indianRoadCafe: { lat: 40.8747, lng: -73.9184, name: "Indian Road Café" },
       tubbyHookTavern: { lat: 40.8692, lng: -73.9213, name: "Tubby Hook Tavern" }
     };
-    upscaleVenues = {};
+    upscaleVenues = {
+      fito: { lat: 40.8670, lng: -73.9205, name: "Fito" },
+      liffyIIBar: { lat: 40.8680, lng: -73.9200, name: "Liffy II Bar" }
+    };
     mapCenter = casualVenues.tryonPublicHouse;
     console.log('Map center:', mapCenter);
   }
@@ -54,12 +63,15 @@ function initMap() {
   else if (currentPage.includes('lincoln-square') || currentPage.includes('lincoln-square.html') || currentPage.includes('/neighborhoods/lincoln-square')) {
     console.log('Loading Lincoln Square venues');
     casualVenues = {
-      barBoulud: { lat: 40.7695, lng: -73.9814, name: "Bar Boulud" },
-      atlanticGrill: { lat: 40.7712, lng: -73.9816, name: "Atlantic Grill" },
-      lincolnSquareSteak: { lat: 40.7770, lng: -73.9830, name: "Lincoln Square Steak" }
+      allAndSundry: { lat: 40.7670, lng: -73.9830, name: "all & sundry" },
+      cafeFiorello: { lat: 40.7736, lng: -73.9822, name: "Cafe Fiorello" },
+      pjCarneysPub: { lat: 40.7680, lng: -73.9840, name: "P.J. Carney's Pub" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.barBoulud;
+    upscaleVenues = {
+      masseriaDeiVini: { lat: 40.7690, lng: -73.9850, name: "Masseria Dei Vini" },
+      ascentLounge: { lat: 40.7685, lng: -73.9835, name: "Ascent Lounge" }
+    };
+    mapCenter = casualVenues.allAndSundry;
     console.log('Map center:', mapCenter);
   }
   // Midtown East venues
@@ -78,24 +90,30 @@ function initMap() {
   else if (currentPage.includes('midtown') || currentPage.includes('midtown.html') || currentPage.includes('/neighborhoods/midtown')) {
     console.log('Loading Midtown venues');
     casualVenues = {
-      tannerSmiths: { lat: 40.7644, lng: -73.9816, name: "Tanner Smith's" },
-      valerie: { lat: 40.7556, lng: -73.9814, name: "Valerie" },
-      rudysBarGrill: { lat: 40.7606, lng: -73.9935, name: "Rudy's Bar & Grill" }
+      lolita: { lat: 40.7550, lng: -73.9800, name: "Lolita" },
+      madameGeorge: { lat: 40.7552, lng: -73.9802, name: "Madame George" },
+      connollys: { lat: 40.7555, lng: -73.9805, name: "Connolly's" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.tannerSmiths;
+    upscaleVenues = {
+      theConsulate: { lat: 40.7620, lng: -73.9780, name: "The Consulate" },
+      monkeyBar: { lat: 40.7610, lng: -73.9720, name: "Monkey Bar" }
+    };
+    mapCenter = casualVenues.lolita;
     console.log('Map center:', mapCenter);
   }
   // Murray Hill venues
   else if (currentPage.includes('murray-hill') || currentPage.includes('murray-hill.html') || currentPage.includes('/neighborhoods/murray-hill')) {
     console.log('Loading Murray Hill venues');
     casualVenues = {
-      rainesLawRoom: { lat: 40.7526, lng: -73.9800, name: "The Raines Law Room at The William" },
-      parkAvenueTavern: { lat: 40.7508, lng: -73.9791, name: "Park Avenue Tavern" },
-      patricksBarGrill: { lat: 40.7501, lng: -73.9715, name: "Patrick's Bar & Grill" }
+      albertsBar: { lat: 40.7510, lng: -73.9780, name: "Albert's Bar" },
+      taraRose: { lat: 40.7495, lng: -73.9775, name: "Tara Rose" },
+      flyingCock: { lat: 40.7490, lng: -73.9770, name: "The Flying Cock" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.rainesLawRoom;
+    upscaleVenues = {
+      flatironRoom: { lat: 40.7506, lng: -73.9817, name: "The Flatiron Room" },
+      rainesLawRoom: { lat: 40.7515, lng: -73.9810, name: "Raines Law Room" }
+    };
+    mapCenter = casualVenues.albertsBar;
     console.log('Map center:', mapCenter);
   }
   // Spanish Harlem venues
@@ -106,7 +124,10 @@ function initMap() {
       amorCubano: { lat: 40.7962, lng: -73.9402, name: "Amor Cubano" },
       eastHarlemBottlingCo: { lat: 40.7930, lng: -73.9441, name: "East Harlem Bottling Co." }
     };
-    upscaleVenues = {};
+    upscaleVenues = {
+      chezMessy: { lat: 40.8200, lng: -73.9400, name: "Chez Messy" },
+      theTerrace: { lat: 40.7950, lng: -73.9450, name: "The Terrace" }
+    };
     mapCenter = casualVenues.elKallejon;
     console.log('Map center:', mapCenter);
   }
@@ -114,12 +135,15 @@ function initMap() {
   else if (currentPage.includes('stuytown') || currentPage.includes('stuytown.html') || currentPage.includes('/neighborhoods/stuytown')) {
     console.log('Loading Stuytown venues');
     casualVenues = {
-      pennyFarthing: { lat: 40.7299, lng: -73.9843, name: "The Penny Farthing" },
-      theWayland: { lat: 40.7266, lng: -73.9783, name: "The Wayland" },
-      dba: { lat: 40.7267, lng: -73.9890, name: "d.b.a." }
+      motelNoTell: { lat: 40.7280, lng: -73.9800, name: "Motel No Tell" },
+      hiddenTiger: { lat: 40.7285, lng: -73.9805, name: "Hidden Tiger" },
+      ottosShrunkenHead: { lat: 40.7290, lng: -73.9810, name: "Otto's Shrunken Head" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.pennyFarthing;
+    upscaleVenues = {
+      sushiW: { lat: 40.7275, lng: -73.9795, name: "Sushi W" },
+      revisionLounge: { lat: 40.7282, lng: -73.9802, name: "ReVision Lounge & Gallery" }
+    };
+    mapCenter = casualVenues.motelNoTell;
     console.log('Map center:', mapCenter);
   }
   // Soho venues
@@ -220,7 +244,10 @@ function initMap() {
       vinSurVingtUWS: { lat: 40.7854, lng: -73.9723, name: "Vin Sur Vingt – UWS" },
       amsterdamAleHouse: { lat: 40.7816, lng: -73.9798, name: "Amsterdam Ale House" }
     };
-    upscaleVenues = {};
+    upscaleVenues = {
+      theMillingRoom: { lat: 40.7860, lng: -73.9750, name: "The Milling Room" },
+      prohibition: { lat: 40.7865, lng: -73.9755, name: "Prohibition" }
+    };
     mapCenter = casualVenues.esBar;
     console.log('Map center:', mapCenter);
   }
@@ -228,12 +255,15 @@ function initMap() {
   else if (currentPage.includes('west-village') || currentPage.includes('west-village.html') || currentPage.includes('/neighborhoods/west-village')) {
     console.log('Loading West Village venues');
     casualVenues = {
-      danteWestVillage: { lat: 40.7347, lng: -74.0063, name: "Dante West Village" },
-      barPisellino: { lat: 40.7321, lng: -74.0032, name: "Bar Pisellino" },
-      blindTigerAleHouse: { lat: 40.7315, lng: -74.0037, name: "Blind Tiger Ale House" }
+      serpentine: { lat: 40.7340, lng: -74.0005, name: "Serpentine" },
+      perle: { lat: 40.7335, lng: -74.0003, name: "Perle" },
+      johnnysBar: { lat: 40.7330, lng: -74.0001, name: "Johnny's Bar" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.danteWestVillage;
+    upscaleVenues = {
+      waverlyInn: { lat: 40.7325, lng: -74.0045, name: "Waverly Inn" },
+      sognoToscano: { lat: 40.7320, lng: -74.0040, name: "Sogno Toscano" }
+    };
+    mapCenter = casualVenues.serpentine;
     console.log('Map center:', mapCenter);
   }
   // Harlem venues
@@ -244,7 +274,10 @@ function initMap() {
       lido: { lat: 40.8036, lng: -73.9547, name: "Lido" },
       harlemHops: { lat: 40.8160, lng: -73.9445, name: "Harlem Hops" }
     };
-    upscaleVenues = {};
+    upscaleVenues = {
+      theGoodGood: { lat: 40.8080, lng: -73.9400, name: "The Good Good" },
+      sugarMonk: { lat: 40.8100, lng: -73.9500, name: "Sugar Monk" }
+    };
     mapCenter = casualVenues.theEdgeHarlem;
     console.log('Map center:', mapCenter);
   }
@@ -252,24 +285,45 @@ function initMap() {
   else if (currentPage.includes('hells-kitchen') || currentPage.includes('hells-kitchen.html') || currentPage.includes('/neighborhoods/hells-kitchen')) {
     console.log('Loading Hell\'s Kitchen venues');
     casualVenues = {
-      riseBar: { lat: 40.7649, lng: -73.9895, name: "Rise Bar" },
+      theDickens: { lat: 40.7600, lng: -73.9880, name: "The Dickens" },
       ardesiaWineBar: { lat: 40.7655, lng: -73.9926, name: "Ardesia Wine Bar" },
-      beerCulture: { lat: 40.7598, lng: -73.9875, name: "Beer Culture" }
+      beerCulture: { lat: 40.7595, lng: -73.9875, name: "Beer Culture" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.riseBar;
+    upscaleVenues = {
+      theMarshal: { lat: 40.7610, lng: -73.9900, name: "The Marshal" },
+      missNellies: { lat: 40.7585, lng: -73.9870, name: "Miss Nellie's" }
+    };
+    mapCenter = casualVenues.theDickens;
     console.log('Map center:', mapCenter);
   }
   // Greenwich Village venues
   else if (currentPage.includes('greenwich-village') || currentPage.includes('greenwich-village.html') || currentPage.includes('/neighborhoods/greenwich-village')) {
     console.log('Loading Greenwich Village venues');
     casualVenues = {
-      amelieWestVillage: { lat: 40.7326, lng: -73.9984, name: "Amelie West Village" },
-      barPisellino: { lat: 40.7321, lng: -74.0032, name: "Bar Pisellino" },
-      blindTigerAleHouse: { lat: 40.7315, lng: -74.0037, name: "Blind Tiger Ale House" }
+      eighthStWineCellar: { lat: 40.7315, lng: -73.9980, name: "8th St Wine Cellar" },
+      marltonHotel: { lat: 40.7313, lng: -73.9982, name: "Marlton Hotel" },
+      reservoir: { lat: 40.7335, lng: -73.9920, name: "Reservoir" }
     };
-    upscaleVenues = {};
-    mapCenter = casualVenues.amelieWestVillage;
+    upscaleVenues = {
+      arte: { lat: 40.7305, lng: -73.9950, name: "Arte" },
+      andSonSteakeasy: { lat: 40.7310, lng: -73.9985, name: "& Son Steakeasy" }
+    };
+    mapCenter = casualVenues.eighthStWineCellar;
+    console.log('Map center:', mapCenter);
+  }
+  // East Village venues
+  else if (currentPage.includes('east-village') || currentPage.includes('east-village.html') || currentPage.includes('/neighborhoods/east-village')) {
+    console.log('Loading East Village venues');
+    casualVenues = {
+      tenDegrees: { lat: 40.7280, lng: -73.9855, name: "Ten Degrees" },
+      yucaBar: { lat: 40.7265, lng: -73.9832, name: "Yuca Bar" },
+      sophiesBar: { lat: 40.7255, lng: -73.9830, name: "Sophie's Bar" }
+    };
+    upscaleVenues = {
+      buenosAires: { lat: 40.7250, lng: -73.9825, name: "Buenos Aires" },
+      loversOfToday: { lat: 40.7245, lng: -73.9820, name: "Lovers of Today" }
+    };
+    mapCenter = casualVenues.tenDegrees;
     console.log('Map center:', mapCenter);
   }
   // Chelsea venues
@@ -277,12 +331,12 @@ function initMap() {
     console.log('Loading Chelsea venues');
     casualVenues = {
       crownAlley: { lat: 40.742857, lng: -74.000497, name: "Crown Alley" },
-      motelMorris: { lat: 40.74071, lng: -73.99743, name: "Motel Morris" },
-      peterMcManus: { lat: 40.741469, lng: -73.996948, name: "Peter McManus" }
+      barB: { lat: 40.7410, lng: -73.9995, name: "Bar B" },
+      flannerys: { lat: 40.7380, lng: -74.0000, name: "Flannery's" }
     };
     upscaleVenues = {
       chelseaLivingRoom: { lat: 40.7389, lng: -74.0007, name: "Chelsea Living Room" },
-      graces: { lat: 40.7389, lng: -74.0005, name: "Grace's" }
+      barBonobo: { lat: 40.7400, lng: -73.9990, name: "Bar Bonobo" }
     };
     mapCenter = casualVenues.crownAlley;
     console.log('Map center:', mapCenter);
