@@ -20,16 +20,16 @@
       <div class="container-content">
         <div class="object">
           <p>Casual first drink 🍸</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 1 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="serpentine-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Serpentine</strong>: <a href="https://www.serpentinenyc.com/" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 64 Greenwich Ave, New York, NY 10011</p>
-            <p><strong>Happy Hour:</strong> Check website for current hours</p>
+            <p><strong>Address:</strong> 64 Greenwich Ave</p>
+            <p><strong>Happy Hour:</strong> Available (check website for current hours)</p>
             <p><strong>Expected Check:</strong> $50-70 (2 drinks each)</p>
             <p><strong>Reservations:</strong> <a href="https://resy.com/cities/ny/serpentine" target="_blank">Resy</a></p>
           </div>
@@ -37,32 +37,32 @@
 
         <div class="object">
           <p>Move to light bites? 🥟</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 2 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="perle-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Perle</strong>: <a href="https://www.perlenyc.com/" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 22 Greenwich Ave, New York, NY 10011</p>
-            <p><strong>Happy Hour:</strong> Check website for current hours</p>
+            <p><strong>Address:</strong> 22 Greenwich Ave</p>
+            <p><strong>Happy Hour:</strong> Cocktail Hour Wed-Sun 5pm-6pm, all-evening bar specials</p>
             <p><strong>Expected Check:</strong> $70-90 (1 drink/pp + apps)</p>
-            <p><strong>Reservations:</strong> <a href="https://resy.com/cities/ny/perle" target="_blank">Resy</a></p>
+            <p><strong>Reservations:</strong> <a href="https://resy.com/cities/new-york-ny/venues/perle-ny" target="_blank">Resy</a></p>
           </div>
         </div>
         
         <div class="object">
           <p>Ditch 'n Drink 🍺</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 3 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="johnnys-bar-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Johnny's Bar</strong>: <a href="https://www.yelp.com/biz/johnnys-bar-new-york" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 90 Greenwich Ave, New York, NY 10011</p>
+            <p><strong>Address:</strong> 90 Greenwich Ave</p>
             <p><strong>Happy Hour:</strong> Check website for current hours</p>
             <p><strong>Expected Check:</strong> $40-60 (2-3 drinks each)</p>
             <p><strong>Reservations:</strong> Walk-ins welcome</p>
@@ -91,21 +91,116 @@
       });
     </script>
 
+    <script>
+      // Function to fetch and display Google Business Profile photo with latest review
+      function loadBusinessPhoto(placeId, containerId, businessName) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        // Check if API is loaded
+        if (typeof google === 'undefined' || !google.maps || !google.maps.places) {
+          setTimeout(() => loadBusinessPhoto(placeId, containerId, businessName), 100);
+          return;
+        }
+
+        try {
+          const service = new google.maps.places.PlacesService(document.createElement('div'));
+          
+          service.getDetails({
+            placeId: placeId,
+            fields: ['name', 'photos', 'reviews']
+          }, (place, status) => {
+            if (status === google.maps.places.PlacesServiceStatus.OK && place) {
+              let html = '<div style="display: flex; flex-direction: column; width: 100%;">';
+              
+              // Display photo if available
+              if (place.photos && place.photos.length > 0) {
+                const photo = place.photos[0];
+                const photoUrl = photo.getUrl({ maxWidth: 540, maxHeight: 400 });
+                html += `<img src="${photoUrl}" alt="${place.name || businessName}" style="width: 100%; max-width: 200px; height: 150px; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto;">`;
+              }
+              
+              // Display latest review if available
+              if (place.reviews && place.reviews.length > 0) {
+                const latestReview = place.reviews[0];
+                const reviewText = latestReview.text.length > 120 
+                  ? latestReview.text.substring(0, 120) + '...' 
+                  : latestReview.text;
+                const reviewerName = latestReview.author_name || 'Anonymous';
+                const reviewRating = latestReview.rating || '';
+                
+                html += `<div style="margin-top: 16px; padding: 0 4px; font-size: 11px; line-height: 1.3; color: #555; width: 100%; display: block;">
+                  <div style="margin-bottom: 4px;">
+                    <span style="color: #fbbc04; font-size: 12px;">${'★'.repeat(reviewRating)}</span>
+                    <span style="color: #666; margin-left: 4px; font-weight: bold;">${reviewerName}</span>
+                  </div>
+                  <div style="color: #333; font-style: italic;">"${reviewText}"</div>
+                </div>`;
+              }
+              
+              html += '</div>';
+              container.innerHTML = html;
+            }
+          });
+        } catch (error) {
+          console.error('Error loading business photo:', error);
+        }
+      }
+
+      // Load business photos when Google Maps API is ready
+      function initializeBusinessPhotos() {
+        if (typeof google !== 'undefined' && google.maps && google.maps.places) {
+          const service = new google.maps.places.PlacesService(document.createElement('div'));
+          
+          // Array of venues to load
+          const venues = [
+            { query: 'Serpentine 64 Greenwich Ave New York NY', containerId: 'serpentine-profile', name: 'Serpentine' },
+            { query: 'Perle 22 Greenwich Ave New York NY', containerId: 'perle-profile', name: 'Perle' },
+            { query: 'Johnny\'s Bar 90 Greenwich Ave New York NY', containerId: 'johnnys-bar-profile', name: 'Johnny\'s Bar' },
+            { query: 'Waverly Inn 16 Bank St New York NY', containerId: 'waverly-inn-profile', name: 'Waverly Inn' },
+            { query: 'Sogno Toscano 17 Perry St New York NY', containerId: 'sogno-toscano-profile', name: 'Sogno Toscano' }
+          ];
+          
+          // Load each venue
+          venues.forEach(venue => {
+            const request = {
+              query: venue.query,
+              fields: ['place_id', 'photos', 'reviews']
+            };
+            
+            service.textSearch(request, (results, status) => {
+              if (status === google.maps.places.PlacesServiceStatus.OK && results && results.length > 0) {
+                loadBusinessPhoto(results[0].place_id, venue.containerId, venue.name);
+              }
+            });
+          });
+        } else {
+          // Retry if API hasn't loaded yet
+          setTimeout(initializeBusinessPhotos, 100);
+        }
+      }
+      
+      // Start loading when page is ready
+      window.addEventListener('load', () => {
+        setTimeout(initializeBusinessPhotos, 500);
+      });
+    </script>
+
     <!-- Second Container -->
     <div class="container">
       <h2>Hinge match out of my league, step it up</h2>
       <div class="container-content">
         <div class="object">
           <p>Fancy dinner 🍽️</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 4 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="waverly-inn-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Waverly Inn</strong>: <a href="https://www.waverlynyc.com/" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 16 Bank St, New York, NY 10014</p>
+            <p><strong>Address:</strong> 16 Bank St</p>
             <p><strong>Happy Hour:</strong> No HH</p>
             <p><strong>Expected Check:</strong> $120-180 (dinner + drinks)</p>
             <p><strong>Reservations:</strong> Required - <a href="https://resy.com/cities/ny/waverly-inn" target="_blank">Resy</a></p>
@@ -115,15 +210,15 @@
         <div class="object">
         
           <p>Seal the Deal</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 5 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="sogno-toscano-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Sogno Toscano</strong>: <a href="https://sognotoscano.com/" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 17 Perry St, New York, NY 10014</p>
+            <p><strong>Address:</strong> 17 Perry St</p>
             <p><strong>Happy Hour:</strong> No HH</p>
             <p><strong>Expected Check:</strong> $100-150 (dinner + drinks)</p>
             <p><strong>Reservations:</strong> Recommended - <a href="https://resy.com/cities/ny/sogno-toscano" target="_blank">Resy</a></p>
@@ -137,7 +232,7 @@
     </div>
 
     <!-- Google Maps Script -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgJSzQOi7AIFOzaePFptVrLYZa8Jl9Muw&libraries=geometry"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgJSzQOi7AIFOzaePFptVrLYZa8Jl9Muw&libraries=geometry,places"></script>
     <script src="../js/maps.js?v=4"></script>
   </div>
 </body>
