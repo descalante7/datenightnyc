@@ -20,11 +20,11 @@
       <div class="container-content">
         <div class="object">
           <p>Casual first drink 🍸</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 1 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="the-edge-harlem-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>The Edge Harlem</strong>: <a href="https://www.theedgeharlem.com/" target="_blank">Website</a></p>
@@ -36,11 +36,11 @@
 
         <div class="object">
           <p>Move to light bites? 🥟</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 2 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="lido-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Lido</strong>: <a href="https://www.lidoharlem.com/" target="_blank">Website</a></p>
@@ -52,11 +52,11 @@
         
         <div class="object">
           <p>Ditch 'n Drink 🍺</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 3 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="harlem-hops-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Harlem Hops</strong>: <a href="https://www.harlemhops.com/" target="_blank">Website</a></p>
@@ -72,37 +72,21 @@
       </div>
     </div>
 
-    <script async src="https://www.instagram.com/embed.js"></script>
-    <script>
-      window.addEventListener("load", () => {
-        if (window.instgrm) {
-          window.instgrm.Embeds.process();
-        } else {
-          // Retry if script hasn't loaded yet
-          setTimeout(() => {
-            if (window.instgrm) {
-              window.instgrm.Embeds.process();
-            }
-          }, 1000);
-        }
-      });
-    </script>
-
     <!-- Second Container -->
     <div class="container">
       <h2>Hinge match out of my league, step it up</h2>
       <div class="container-content">
         <div class="object">
           <p>Fancy dinner 🍽️</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 4 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="the-good-good-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>The Good Good</strong>: <a href="http://www.thegoodgoodnyc.com/" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 1694 Park Ave, New York, NY 10035</p>
+            <p><strong>Address:</strong> 1694 Park Ave</p>
             <p><strong>Happy Hour:</strong> No HH</p>
             <p><strong>Expected Check:</strong> $120-180 (dinner + drinks)</p>
             <p><strong>Reservations:</strong> Required - <a href="https://resy.com/cities/ny/the-good-good" target="_blank">Resy</a></p>
@@ -112,15 +96,15 @@
         <div class="object">
         
           <p>Seal the Deal</p>
-          <div class="ig-wrapper">
-            <!-- Instagram embed placeholder -->
-            <p style="background: #f0f0f0; padding: 20px; text-align: center; border-radius: 8px;">
-              [VENUE 5 INSTAGRAM EMBED]
-            </p>
+          <div class="ig-wrapper" id="sugar-monk-profile">
+            <!-- Google Business Profile data will be loaded here -->
+            <div style="background: #f0f0f0; padding: 40px 20px; text-align: center; border-radius: 8px; border: 2px dashed #ccc;">
+              <p style="margin: 0; color: #666;">Loading business profile...</p>
+            </div>
           </div>
           <div class="venue-info">
             <p><strong>Sugar Monk</strong>: <a href="http://sugarmonklounge.com/" target="_blank">Website</a></p>
-            <p><strong>Address:</strong> 2292 Frederick Douglass Blvd, New York, NY 10027</p>
+            <p><strong>Address:</strong> 2292 Frederick Douglass Blvd</p>
             <p><strong>Happy Hour:</strong> No HH</p>
             <p><strong>Expected Check:</strong> $100-150 (dinner + drinks)</p>
             <p><strong>Reservations:</strong> Recommended - <a href="https://resy.com/cities/ny/sugar-monk" target="_blank">Resy</a></p>
@@ -134,8 +118,91 @@
     </div>
 
     <!-- Google Maps Script -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgJSzQOi7AIFOzaePFptVrLYZa8Jl9Muw&libraries=geometry"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgJSzQOi7AIFOzaePFptVrLYZa8Jl9Muw&libraries=geometry,places"></script>
     <script src="../js/maps.js?v=4"></script>
+
+    <script>
+      // Function to fetch and display Google Business Profile photo with latest review
+      function loadBusinessPhotoAndReview(query, containerId, businessName) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (typeof google === 'undefined' || !google.maps || !google.maps.places) {
+          setTimeout(() => loadBusinessPhotoAndReview(query, containerId, businessName), 100);
+          return;
+        }
+
+        try {
+          const service = new google.maps.places.PlacesService(document.createElement('div'));
+
+          service.textSearch({ query: query }, (results, status) => {
+            if (status === google.maps.places.PlacesServiceStatus.OK && results && results.length > 0) {
+              const placeId = results[0].place_id;
+              service.getDetails({
+                placeId: placeId,
+                fields: ['name', 'photos', 'reviews', 'url']
+              }, (place, status) => {
+                if (status === google.maps.places.PlacesServiceStatus.OK && place) {
+                  let html = '<div style="display: flex; flex-direction: column; width: 100%;">';
+
+                  // Display photo if available
+                  if (place.photos && place.photos.length > 0) {
+                    const photo = place.photos[0];
+                    const photoUrl = photo.getUrl({ maxWidth: 540, maxHeight: 400 });
+                    html += `<img src="${photoUrl}" alt="${place.name || businessName}" style="width: 100%; max-width: 200px; height: 150px; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto;">`;
+                  }
+
+                  // Display latest review if available and link to Google Business Profile
+                  if (place.reviews && place.reviews.length > 0) {
+                    const latestReview = place.reviews[0];
+                    const reviewText = latestReview.text;
+                    const reviewerName = latestReview.author_name || 'Anonymous';
+                    const reviewRating = latestReview.rating || '';
+                    const placeUrl = place.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}&query_place_id=${placeId}`;
+
+                    html += `<a href="${placeUrl}" target="_blank" style="text-decoration: none; color: inherit;">
+                      <div style="margin-top: 16px; padding: 0 12px; font-size: 11px; line-height: 1.4; color: #555; width: 100%; display: block; cursor: pointer;">
+                        <div style="margin-bottom: 4px;">
+                          <span style="color: #fbbc04; font-size: 12px;">${'★'.repeat(reviewRating)}</span>
+                          <span style="color: #666; margin-left: 4px; font-weight: bold;">${reviewerName}</span>
+                        </div>
+                        <div style="color: #333; font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">"${reviewText}"</div>
+                      </div>
+                    </a>`;
+                  }
+
+                  html += '</div>';
+                  container.innerHTML = html;
+                } else {
+                  container.innerHTML = `<div style="background: #f8d7da; padding: 20px; text-align: center; border-radius: 8px; border: 1px solid #f5c6cb;"><p style="margin: 0; color: #721c24;">Unable to load business profile for ${businessName}</p></div>`;
+                }
+              });
+            } else {
+              container.innerHTML = `<div style="background: #f8d7da; padding: 20px; text-align: center; border-radius: 8px; border: 1px solid #f5c6cb;"><p style="margin: 0; color: #721c24;">No Google Business Profile found for ${businessName}</p></div>`;
+            }
+          });
+        } catch (error) {
+          console.error(`Error loading business profile for ${businessName}:`, error);
+          container.innerHTML = `<div style="background: #f8d7da; padding: 20px; text-align: center; border-radius: 8px; border: 1px solid #f5c6cb;"><p style="margin: 0; color: #721c24;">Error loading profile for ${businessName}: ${error.message}</p></div>`;
+        }
+      }
+
+      function initializeBusinessProfiles() {
+        if (typeof google !== 'undefined' && google.maps && google.maps.places) {
+          loadBusinessPhotoAndReview('The Edge Harlem New York NY', 'the-edge-harlem-profile', 'The Edge Harlem');
+          loadBusinessPhotoAndReview('Lido Harlem New York NY', 'lido-profile', 'Lido');
+          loadBusinessPhotoAndReview('Harlem Hops New York NY', 'harlem-hops-profile', 'Harlem Hops');
+          loadBusinessPhotoAndReview('The Good Good Harlem New York NY', 'the-good-good-profile', 'The Good Good');
+          loadBusinessPhotoAndReview('Sugar Monk Harlem New York NY', 'sugar-monk-profile', 'Sugar Monk');
+        } else {
+          setTimeout(initializeBusinessProfiles, 100);
+        }
+      }
+
+      window.addEventListener('load', () => {
+        setTimeout(initializeBusinessProfiles, 500);
+      });
+    </script>
   </div>
 </body>
 </html>
