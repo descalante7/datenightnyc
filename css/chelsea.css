@@ -1,13 +1,29 @@
 /* Chelsea-specific styles */
 .venue-info {
-  margin-top: -16px;
-  font-size: 0.8em;
-  line-height: 1.3;
+  margin-top: 6px !important; /* Further reduced space above venue info */
+  font-size: 0.75em; /* Slightly smaller to prevent overflow */
+  line-height: 1.2 !important; /* Tighter line height */
+  position: relative !important;
+  z-index: 10 !important; /* Ensure venue-info appears above image */
+}
+
+/* Ensure second container venue info also has tight spacing */
+.container:nth-child(2) .venue-info {
+  margin-top: 6px !important;
+  line-height: 1.2 !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.container:nth-child(2) .venue-info p {
+  margin: 2px 0 !important;
+  line-height: 1.2 !important;
 }
 
 .venue-info p {
-  margin: 2px 0;
+  margin: 2px 0 !important;
   color: #555;
+  line-height: 1.2 !important; /* Tighter line height */
 }
 
 .venue-info a {
@@ -51,7 +67,8 @@
 
 .ig-wrapper {
   width: 200px;
-  margin: -8px auto 0;
+  margin: 0 auto 0 !important; /* Remove negative margin that causes overlap */
+  margin-bottom: 4px !important; /* Further reduced space below wrapper before venue-info */
   overflow: visible;
   position: relative;
   display: flex;
@@ -65,7 +82,8 @@
 
 /* Ensure images in the second container align at the exact same vertical position */
 .container:nth-child(2) .ig-wrapper {
-  margin-top: -8px !important;
+  margin-top: 0 !important; /* Match first container - no negative margin */
+  margin-bottom: 0 !important;
 }
 
 .container:nth-child(2) .ig-wrapper > div {
@@ -82,23 +100,22 @@
   justify-content: flex-start !important;
   margin: 0 !important;
   padding: 0 !important;
-  width: 220px;
+  width: 250px !important; /* Reduced from 270px to fit three boxes in one row */
   align-self: start !important;
 }
 
 .container:nth-child(2) .object > p {
-  height: 24px !important;
-  min-height: 24px !important;
-  max-height: 24px !important;
+  height: auto !important; /* Allow height to adjust */
+  min-height: 1.5em !important; /* Match first container paragraph height */
+  max-height: none !important;
   margin: 0 !important;
-  margin-bottom: 0 !important;
+  margin-bottom: 12px !important; /* Add space below paragraph - same as first container */
   padding: 0 !important;
-  padding-bottom: 0 !important;
-  line-height: 24px !important;
-  display: flex !important;
+  line-height: 1.5 !important; /* Match first container line-height */
+  display: flex !important; /* Match first container display */
   align-items: center !important;
   justify-content: center !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   flex-shrink: 0 !important;
   box-sizing: border-box !important;
   font-size: inherit !important;
@@ -121,28 +138,59 @@
   padding: 0 !important;
   top: 0 !important;
   flex-shrink: 0 !important;
-  height: 150px !important;
+  height: auto !important;
   min-height: 150px !important;
-  max-height: 150px !important;
+  max-height: none !important;
   width: 200px !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
 }
 
 .container:nth-child(2) .ig-wrapper > div {
   margin: 0 !important;
   padding: 0 !important;
-  display: block !important;
+  display: flex !important;
+  flex-direction: column !important;
   position: relative !important;
   width: 100% !important;
-  height: 100% !important;
+  min-height: 150px !important;
+  max-height: none !important;
+  align-items: center !important;
+  overflow: visible !important;
+  flex-wrap: nowrap !important;
+  gap: 0 !important;
+  justify-content: flex-start !important; /* Ensure items start at top */
+}
+
+/* Explicitly ensure review container div is visible in second container */
+.container:nth-child(2) .ig-wrapper > div > div:last-child {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: 100% !important;
+  margin-top: 0 !important;
+  margin-bottom: 4px !important; /* Reduced space below review before image */
+  padding: 0 12px !important;
+  order: 1 !important; /* Review comes before image */
+  z-index: 10 !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 .container:nth-child(2) .ig-wrapper > div > img {
   margin: 0 !important;
+  margin-top: 0 !important; /* No extra margin since review has margin-bottom */
+  margin-bottom: 0 !important;
   padding: 0 !important;
-  position: absolute !important;
+  position: relative !important;
   top: 0 !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
+  left: 0 !important;
+  transform: none !important;
   vertical-align: top !important;
   box-sizing: border-box !important;
   border: none !important;
@@ -152,11 +200,103 @@
   min-height: 150px !important;
   width: 200px !important;
   max-width: 200px !important;
+  flex-shrink: 0 !important;
+  order: 2 !important; /* Image comes after review */
+  z-index: 1 !important; /* Lower than review z-index */
+  float: none !important;
+  display: block !important;
+  overflow: hidden !important; /* Prevent image from extending beyond container */
+}
+
+/* Review container div - ensure the review div comes before image */
+.container:nth-child(2) .ig-wrapper > div > div:last-child {
+  order: 1 !important; /* Comes before image in flex order */
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 2 !important; /* Higher than image to ensure it's visible */
+  flex-shrink: 0 !important;
+  height: auto !important;
+  min-height: 50px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  clear: both !important;
+  flex-grow: 0 !important;
+  align-self: stretch !important;
+  margin-top: 0 !important;
+  margin-bottom: 4px !important; /* Reduced space below review before image */
+  box-sizing: border-box !important;
+}
+
+/* Review link inside the div - very specific targeting */
+.container:nth-child(2) .ig-wrapper > div > div > a[target="_blank"] {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 28px !important;
+  max-height: 56px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  z-index: 10 !important;
+  color: #333 !important;
+  font-style: italic !important;
+  text-decoration: none !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  font-size: 11px !important;
+}
+
+/* Review header div (stars and name) - target by containing span with stars */
+.container:nth-child(2) .ig-wrapper > div > div > div:has(span[style*="color: #fbbc04"]) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: 100% !important;
+  margin-bottom: 4px !important;
+  z-index: 10 !important;
+  height: auto !important;
+  min-height: 16px !important;
+}
+
+/* Fallback for review header if :has() not supported */
+.container:nth-child(2) .ig-wrapper > div > div > div:first-child {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  width: 100% !important;
+  margin-bottom: 4px !important;
+  z-index: 10 !important;
+  height: auto !important;
+  min-height: 16px !important;
 }
 
 .container:nth-child(2) .object {
   position: relative !important;
   padding-top: 0 !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Ensure the ig-wrapper in second container can expand to show reviews */
+.container:nth-child(2) .ig-wrapper {
+  height: auto !important;
+  min-height: 150px !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 .ig-wrapper > div {
@@ -179,16 +319,27 @@
 
 .ig-wrapper > div > img {
   margin: 0 !important;
+  margin-top: 0 !important; /* No extra margin since review has margin-bottom */
   padding: 0 !important;
   align-self: center !important;
   vertical-align: top !important;
   flex-shrink: 0 !important;
-  order: 1;
+  order: 2 !important; /* Image comes after review */
   position: relative !important;
   top: 0 !important;
   display: block !important;
   float: none !important;
   clear: both !important;
+  z-index: 1 !important;
+}
+
+/* Review div in first container - ensure it comes before image */
+.ig-wrapper > div > div:not(:first-child) {
+  order: 1 !important; /* Review comes before image */
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  margin-bottom: 4px !important; /* Reduced space below review before image */
 }
 
 .ig-wrapper img {
@@ -199,9 +350,11 @@
   border-radius: 8px;
   display: block;
   margin: 0 !important;
+  margin-bottom: 0 !important;
   padding: 0 !important;
   flex-shrink: 0;
   vertical-align: top;
+  overflow: hidden !important; /* Prevent image from extending */
 }
 
 .ig-wrapper iframe {
