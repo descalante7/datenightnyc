@@ -117,7 +117,7 @@
               if (place.photos && place.photos.length > 0) {
                 const photo = place.photos[0];
                 const photoUrl = photo.getUrl({ maxWidth: 540, maxHeight: 400 });
-                html += `<img src="${photoUrl}" alt="${place.name || businessName}" style="width: 100%; max-width: 200px; height: 150px; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto;">`;
+                html += `<img src="${photoUrl}" alt="${place.name || businessName}" style="width: 100%; max-width: 200px; height: 150px; object-fit: cover; border-radius: 8px; display: block; margin: 0;">`;
               }
               
               // Display latest review if available
@@ -235,6 +235,100 @@
     <!-- Google Maps Script -->
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBgJSzQOi7AIFOzaePFptVrLYZa8Jl9Muw&libraries=geometry,places"></script>
     <script src="../js/maps.js?v=4"></script>
+
+    <script>
+      // Align images in second container vertically by setting exact top position
+      function alignSecondContainerImages() {
+        const secondContainer = document.querySelector('.container:nth-child(2)');
+        if (!secondContainer) return;
+        
+        const containerContent = secondContainer.querySelector('.container-content');
+        if (!containerContent) return;
+        
+        const images = secondContainer.querySelectorAll('.ig-wrapper > div > img');
+        if (images.length < 2) return;
+        
+        // Get the absolute top position of the first image relative to container-content
+        const firstImg = images[0];
+        const firstImgRect = firstImg.getBoundingClientRect();
+        const containerRect = containerContent.getBoundingClientRect();
+        const targetTop = firstImgRect.top - containerRect.top;
+        
+        // Set all images to the exact same absolute top position
+        images.forEach((img, index) => {
+          const currentRect = img.getBoundingClientRect();
+          const currentTop = currentRect.top - containerRect.top;
+          const difference = currentTop - targetTop;
+          
+          if (Math.abs(difference) > 0.1) {
+            // Calculate the new top value
+            const currentTopValue = parseFloat(img.style.top) || 24;
+            img.style.top = (currentTopValue - difference) + 'px';
+          }
+        });
+      }
+      
+      // Also align paragraph heights first
+      function alignParagraphHeights() {
+        const secondContainer = document.querySelector('.container:nth-child(2)');
+        if (!secondContainer) return;
+        
+        const paragraphs = secondContainer.querySelectorAll('.object > p');
+        if (paragraphs.length < 2) return;
+        
+        // Get the height of the first paragraph
+        const firstP = paragraphs[0];
+        const firstHeight = firstP.offsetHeight;
+        
+        // Set all paragraphs to the same height
+        paragraphs.forEach(p => {
+          p.style.height = firstHeight + 'px';
+          p.style.minHeight = firstHeight + 'px';
+          p.style.maxHeight = firstHeight + 'px';
+        });
+      }
+      
+      // Run alignment multiple times to catch all load states
+      function runAlignment() {
+        alignParagraphHeights();
+        alignSecondContainerImages();
+        setTimeout(() => {
+          alignParagraphHeights();
+          alignSecondContainerImages();
+        }, 100);
+        setTimeout(() => {
+          alignParagraphHeights();
+          alignSecondContainerImages();
+        }, 500);
+        setTimeout(() => {
+          alignParagraphHeights();
+          alignSecondContainerImages();
+        }, 1000);
+        setTimeout(() => {
+          alignParagraphHeights();
+          alignSecondContainerImages();
+        }, 2000);
+      }
+      
+      window.addEventListener('load', runAlignment);
+      
+      // Also run when images load
+      const observer = new MutationObserver(() => {
+        alignParagraphHeights();
+        alignSecondContainerImages();
+      });
+      
+      setTimeout(() => {
+        const secondContainer = document.querySelector('.container:nth-child(2)');
+        if (secondContainer) {
+          observer.observe(secondContainer, {
+            childList: true,
+            subtree: true,
+            attributes: true
+          });
+        }
+      }, 500);
+    </script>
   </div>
 </body>
 </html>
